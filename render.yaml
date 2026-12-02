@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: engsoft-account-service
+    runtime: docker
+    dockerfilePath: ./microservices/account-service/Dockerfile
+    dockerContext: ./microservices/account-service
+    plan: free
+    autoDeploy: true
+
+  - type: web
+    name: engsoft-budget-service
+    runtime: docker
+    dockerfilePath: ./microservices/budget-service/Dockerfile
+    dockerContext: ./microservices/budget-service
+    plan: free
+    autoDeploy: true
+
+  - type: web
+    name: engsoft-subscription-service
+    runtime: docker
+    dockerfilePath: ./microservices/subscription-service/Dockerfile
+    dockerContext: ./microservices/subscription-service
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: ACCOUNT_SERVICE_URL
+        fromService:
+          type: web
+          name: engsoft-account-service
+          property: hostport
