@@ -166,7 +166,8 @@ public class AccountHttpServer {
     }
 
     public static void main(String[] args) throws IOException {
-        int port = 8081;
+        String portEnv = System.getenv("PORT");
+        int port = (portEnv != null && !portEnv.isBlank()) ? Integer.parseInt(portEnv.trim()) : 8081;
         AccountService service = new AccountService();
         AccountHttpServer server = new AccountHttpServer(port, service);
         server.start();

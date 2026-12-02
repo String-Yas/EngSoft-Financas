@@ -156,7 +156,8 @@ public class BudgetHttpServer {
     }
 
     public static void main(String[] args) throws IOException {
-        int port = 8082;
+        String portEnv = System.getenv("PORT");
+        int port = (portEnv != null && !portEnv.isBlank()) ? Integer.parseInt(portEnv.trim()) : 8082;
         BudgetService service = new BudgetService();
         BudgetHttpServer server = new BudgetHttpServer(port, service);
         server.start();

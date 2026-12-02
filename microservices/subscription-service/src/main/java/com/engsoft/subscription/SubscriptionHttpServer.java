@@ -166,8 +166,15 @@ public class SubscriptionHttpServer {
     }
 
     public static void main(String[] args) throws IOException {
-        int port = 8083;
-        String accountBaseUrl = System.getProperty("account.service.url", "http://localhost:8081");
+        String portEnv = System.getenv("PORT");
+        int port = (portEnv != null && !portEnv.isBlank()) ? Integer.parseInt(portEnv.trim()) : 8083;
+        String accountEnv = System.getenv("ACCOUNT_SERVICE_URL");
+        String accountBaseUrl = (accountEnv != null && !accountEnv.isBlank())
+                ? accountEnv.trim()
+                : System.getProperty("account.service.url", "http://localhost:8081");
+        if (!accountBaseUrl.startsWith("http://") && !accountBaseUrl.startsWith("https://")) {
+            accountBaseUrl = "http://" + accountBaseUrl;
+        }
         AccountClient client = new HttpAccountClient(accountBaseUrl);
         SubscriptionService service = new SubscriptionService(client);
         SubscriptionHttpServer server = new SubscriptionHttpServer(port, service);
