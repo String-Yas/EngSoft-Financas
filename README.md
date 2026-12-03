@@ -1,3 +1,12 @@
+# Gestão de Finanças
+
+### Integrantes e RE:
+#### Agatha Cezar     42622
+#### Daniel Beiragrande   42815
+#### Rafael Noia    
+#### Vinicius Eiji      42764
+#### Yasmim de Alcantara   42841
+
 # Sistema de Gestão Financeira Pessoal — Arquitetura de Microsserviços
 ## Sprint 07 — Arquitetura, Implementação e Testes de Microsserviços
 
